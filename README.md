@@ -16,6 +16,10 @@ Three kinds of isolation can run on the same host:
 
 It is common to run containers inside a VM. On macOS and Windows, Docker Desktop runs Linux containers inside a Linux VM.
 
+![Virtual machines compared with Linux containers](images/vm-vs-containers.png)
+
+Virtual machines compared with Linux containers.
+
 A running container has at least one process. That process has its own PID inside the container (PID 1 for the first process) and a different PID on the host, where it is unique.
 
 ## Namespaces
@@ -113,6 +117,10 @@ curl http://localhost:5000/v2/_catalog
 ## Container networking
 
 Each container normally gets its own network namespace. On the default bridge network, Docker connects it to the host with a veth pair: one end is `eth0` inside the container, and the other end is attached to the `docker0` bridge on the host. The container's default route points to `docker0`.
+
+![Two containers connected to the docker0 bridge](images/container-networking.png)
+
+Two containers on the default bridge network, connected to `docker0` by veth pairs.
 
 Outbound traffic from containers is translated with source NAT (masquerade). A published port (`-p 8080:80`) adds a destination NAT rule that forwards a host port to the container port.
 
